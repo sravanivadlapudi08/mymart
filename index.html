@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="My Mart — Fresh organic produce, dairy, artisan bakery, pantry staples, and beverages delivered fast to your doorstep."
+  />
+  <title>My Mart | Fresh Online Grocery Store</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#catalog">Skip to product catalog</a>
+
+  <!-- =========================================================================
+       STICKY HEADER & NAVIGATION
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-top">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand" aria-label="My Mart Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+        </span>
+        <span class="brand-text">My <span>Mart</span></span>
+      </a>
+
+      <!-- Real-Time Product Search Bar -->
+      <div class="search-wrapper" role="search">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </span>
+        <label for="searchInput" class="sr-only">Search groceries by product name</label>
+        <input
+          type="search"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search avocados, milk, bread, honey..."
+          autocomplete="off"
+        />
+        <button
+          type="button"
+          id="clearSearchBtn"
+          class="clear-search-btn"
+          aria-label="Clear search"
+          hidden
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Shopping Cart Button with Dynamic Counter Badge -->
+      <button
+        type="button"
+        id="cartToggleBtn"
+        class="cart-btn"
+        aria-label="Open shopping cart"
+        aria-haspopup="dialog"
+        aria-controls="cartDrawer"
+        aria-expanded="false"
+      >
+        <span class="cart-btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1" />
+            <circle cx="19" cy="21" r="1" />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
+        </span>
+        <span class="cart-btn-label">Cart</span>
+        <span id="cartCountBadge" class="cart-badge" aria-live="polite">0</span>
+      </button>
+    </div>
+
+    <!-- Category Filter Bar -->
+    <nav class="category-nav" aria-label="Product Categories">
+      <div class="container category-list" id="categoryFilters" role="tablist">
+        <button type="button" class="category-pill is-active" data-category="All" role="tab" aria-selected="true">
+          All
+        </button>
+        <button type="button" class="category-pill" data-category="Fresh Produce" role="tab" aria-selected="false">
+          Fresh Produce
+        </button>
+        <button type="button" class="category-pill" data-category="Dairy &amp; Eggs" role="tab" aria-selected="false">
+          Dairy &amp; Eggs
+        </button>
+        <button type="button" class="category-pill" data-category="Bakery" role="tab" aria-selected="false">
+          Bakery
+        </button>
+        <button type="button" class="category-pill" data-category="Pantry Staples" role="tab" aria-selected="false">
+          Pantry Staples
+        </button>
+        <button type="button" class="category-pill" data-category="Beverages" role="tab" aria-selected="false">
+          Beverages
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       MAIN CONTENT
+       ========================================================================= -->
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="heroHeading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Express Delivery in 30–45 Minutes
+          </div>
+          <h1 id="heroHeading" class="hero-title">
+            Farm-Fresh Groceries, <span>Delivered Crisp</span> to Your Door.
+          </h1>
+          <p class="hero-subtitle">
+            Discover locally harvested produce, pasture-raised dairy, artisan loaves, and curated pantry staples—hand-packed with care and delivered free on orders over ₹499.
+          </p>
+          <div class="hero-actions">
+            <a href="#catalog" id="shopNowBtn" class="btn btn-primary btn-lg">
+              Shop Now
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+            <div class="hero-perks">
+              <div class="perk-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                100% Freshness Guarantee
+              </div>
+              <div class="perk-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                Free Delivery ₹499+
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-card">
+            <img
+              id="heroBannerImage"
+              src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=80"
+              alt="Fresh colorful organic vegetables and groceries arranged in a market basket"
+              loading="eager"
+            />
+            <div class="hero-floating-card">
+              <div class="floating-icon" aria-hidden="true">🌿</div>
+              <div>
+                <p class="floating-title">Locally Sourced</p>
+                <p class="floating-desc">Harvested daily from partner farms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categorized Product Catalog -->
+    <section class="catalog-section" id="catalog" aria-labelledby="catalogHeading">
+      <div class="container">
+        <div class="catalog-header">
+          <div>
+            <h2 id="catalogHeading" class="catalog-title">All Groceries</h2>
+            <p id="catalogCount" class="catalog-count" aria-live="polite">
+              Showing 16 fresh items
+            </p>
+          </div>
+          <button
+            type="button"
+            id="resetFiltersHeaderBtn"
+            class="btn btn-ghost btn-sm"
+            hidden
+          >
+            Clear Filters
+          </button>
+        </div>
+
+        <!-- Product Grid (Populated dynamically by script.js) -->
+        <div id="productGrid" class="product-grid" role="region" aria-label="Grocery Products"></div>
+
+        <!-- Empty Search / Filter State -->
+        <div id="emptyCatalogState" class="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+              <path d="M8 11h6" />
+            </svg>
+          </div>
+          <h3>No products found</h3>
+          <p id="emptyStateMessage">
+            We couldn't find any groceries matching your current search or category filter.
+          </p>
+          <button type="button" id="resetEmptyFiltersBtn" class="btn btn-primary">
+            Show All Products
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">My <span>Mart</span></span>
+        <p>Fresh groceries, honest prices, and reliable neighborhood delivery.</p>
+      </div>
+      <div class="footer-meta">
+        <span>Free delivery over ₹499</span>
+        <span aria-hidden="true">&bull;</span>
+        <span>Open Daily 7:00 AM – 11:00 PM</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================================
+       INTERACTIVE SHOPPING CART (SLIDE-OUT DRAWER)
+       ========================================================================= -->
+  <div id="cartOverlay" class="drawer-overlay" hidden></div>
+
+  <aside
+    id="cartDrawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <div class="cart-drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle" class="cart-drawer-title">Your Cart</h2>
+        <p id="cartDrawerSubtitle" class="cart-drawer-subtitle">0 items</p>
+      </div>
+      <button
+        type="button"
+        id="closeCartBtn"
+        class="icon-close-btn"
+        aria-label="Close shopping cart"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Delivery Progress Banner -->
+    <div id="freeDeliveryBanner" class="delivery-banner" hidden>
+      <p id="freeDeliveryText" class="delivery-banner-text"></p>
+      <div class="delivery-progress-track" aria-hidden="true">
+        <div id="freeDeliveryBar" class="delivery-progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Cart Body -->
+    <div class="cart-drawer-body">
+      <div id="cartItemsContainer" class="cart-items-list"></div>
+
+      <!-- Empty Cart State -->
+      <div id="emptyCartState" class="empty-cart-state">
+        <div class="empty-cart-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="8" cy="21" r="1" />
+            <circle cx="19" cy="21" r="1" />
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
+          </svg>
+        </div>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added any fresh groceries yet.</p>
+        <button type="button" id="emptyCartShopBtn" class="btn btn-primary">
+          Browse Groceries
+        </button>
+      </div>
+    </div>
+
+    <!-- Cart Totals & Checkout Footer -->
+    <div id="cartFooter" class="cart-drawer-footer" hidden>
+      <div class="cart-summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <span id="cartDeliveryFee">₹40</span>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+
+      <button type="button" id="checkoutBtn" class="btn btn-primary btn-block btn-lg">
+        Checkout
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       ORDER CONFIRMATION MODAL
+       ========================================================================= -->
+  <div
+    id="checkoutModal"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="checkoutModalTitle"
+    hidden
+  >
+    <div class="modal-card">
+      <div class="modal-success-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </div>
+      <h2 id="checkoutModalTitle" class="modal-title">Order Confirmed!</h2>
+      <p class="modal-subtitle">
+        Thank you for shopping with <strong>My Mart</strong>. Your fresh groceries are being packed now.
+      </p>
+
+      <div class="order-receipt">
+        <div class="receipt-row">
+          <span>Order Number</span>
+          <strong id="orderNumberText">#MM-00000</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Items Ordered</span>
+          <strong id="orderItemsCountText">0 items</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Total Paid</span>
+          <strong id="orderTotalPaidText" class="text-emerald">₹0</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Estimated Arrival</span>
+          <strong>30–45 minutes</strong>
+        </div>
+      </div>
+
+      <button type="button" id="closeModalBtn" class="btn btn-primary btn-block">
+        Continue Shopping
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       TOAST NOTIFICATIONS
+       ========================================================================= -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
